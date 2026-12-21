@@ -10,7 +10,7 @@ AllowShortIfStatementsOnASingleLine: Never
 AllowShortLambdasOnASingleLine: Inline
 AllowShortLoopsOnASingleLine: false
 BinPackArguments: false
-BinPackParameters: OnePerLine
+BinPackParameters: false
 BraceWrapping:
   SplitEmptyFunction: false
   SplitEmptyRecord: false
@@ -33,10 +33,10 @@ IncludeCategories:
     Priority: 2
     SortPriority: 4
     CaseSensitive: false
-  - Regex: '^"[A-Z].*\/.+\.hpp"$'
+  - Regex: '^"[A-Z].*/[A-Z].*\.hpp"$'
     Priority: 5
     CaseSensitive: true
-  - Regex: "^.+/shared/.+"
+  - Regex: "^.+/.+"
     Priority: 1
     SortPriority: 2
     CaseSensitive: true

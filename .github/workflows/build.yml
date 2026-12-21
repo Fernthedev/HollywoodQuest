@@ -1,13 +1,10 @@
 name: Build
 
-env:
-  module_id: hollywood
-
 on:
   workflow_dispatch:
   push:
     branches-ignore:
-      - 'version*'
+      - "version*"
     paths-ignore:
       - "**.md"
       - "**.yml"
@@ -22,16 +19,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         name: Checkout
         with:
           submodules: true
           lfs: true
 
-      - name: Setup QPM
-        uses: Fernthedev/qpm-action@v1
+      - name: Setup QPM2
+        uses: Fernthedev/qpm-action@v2
         with:
-          workflow_token: ${{ secrets.GITHUB_TOKEN }}
           restore: true
           resolve_ndk: true
           cache: true
@@ -57,39 +53,38 @@ jobs:
           java-version: '17'
           distribution: 'adopt'
 
-      - name: Build & Create QMOD
+      - name: Build and package
         run: |
-          cd ${GITHUB_WORKSPACE}
-          qpm qmod zip
+          qpm2 qmod zip
+          qpm2 qpkg --no-build
 
-      - name: Get Output Names
+      - name: Get output names
         id: names
         run: |
           pattern="*.qmod"
           files=( $pattern )
           echo QMOD="${files[0]}" >> $GITHUB_OUTPUT
-          cd build
-          pattern="lib${module_id}*.so"
+          pattern="*.qpkg"
           files=( $pattern )
-          echo LIB="${files[0]}" >> $GITHUB_OUTPUT
+          echo QPKG="${files[0]}" >> $GITHUB_OUTPUT
 
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v6
+      - name: Upload debug artifact
+        uses: actions/upload-artifact@v7
         with:
-          name: ${{ steps.names.outputs.LIB }}
-          path: ./build/${{ steps.names.outputs.LIB }}
+          name: debug
+          path: ./build/debug/
           if-no-files-found: error
 
-      - name: Upload Debug Artifact
-        uses: actions/upload-artifact@v6
-        with:
-          name: debug_${{ steps.names.outputs.LIB }}
-          path: ./build/debug/${{ steps.names.outputs.LIB }}
-          if-no-files-found: error
-
-      - name: Upload QMOD Artifact
-        uses: actions/upload-artifact@v6
+      - name: Upload QMOD artifact
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.names.outputs.QMOD }}
           path: ./${{ steps.names.outputs.QMOD }}
+          if-no-files-found: error
+
+      - name: Upload QPKG artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.names.outputs.QPKG }}
+          path: ./${{ steps.names.outputs.QPKG }}
           if-no-files-found: error

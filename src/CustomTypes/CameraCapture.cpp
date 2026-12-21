@@ -73,7 +73,7 @@ static void PluginUpdate(int id) {
         glGenVertexArrays(1, &data->buffer);
 
     // initialize on render thread
-    static Hollywood::Shader gammaShader = {IncludedAssets::gamma_vs_glsl, IncludedAssets::gamma_fs_glsl};
+    static Hollywood::Shader gammaShader = {Assets::gamma_vs_glsl, Assets::gamma_fs_glsl};
 
     EGLState state;
     MakeCurrent(data->surface);

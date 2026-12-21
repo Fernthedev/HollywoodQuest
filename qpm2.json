@@ -1,0 +1,86 @@
+{
+  "$schema": "https://raw.githubusercontent.com/QuestPackageManager/QPM.Package/refs/heads/main/qpm.schema.json",
+  "configVersion": "2.0.0",
+  "id": "hollywood",
+  "version": "1.3.0",
+  "additionalData": {
+    "description": "Record videos on your quest!",
+    "author": "Metalit",
+    "license": "MIT",
+    "url": "https://github.com/Fernthedev/HollywoodQuest"
+  },
+  "workspace": {
+    "scripts": {
+      "build": [
+        "python ./extern/includes/mod-scripts/build.py -j java $0:?"
+      ],
+      "copy": [
+        "python ./extern/includes/mod-scripts/cpy.py $0:?"
+      ],
+      "debug": [
+        "python ./extern/includes/mod-scripts/debug.py $0:?"
+      ],
+      "log": [
+        "python ./extern/includes/mod-scripts/log.py $0:?"
+      ],
+      "profile": [
+        "python ./extern/includes/mod-scripts/profile.py $0:?"
+      ],
+      "restart": [
+        "python ./extern/includes/mod-scripts/restart.py $0:?"
+      ]
+    },
+    "ndk": "^30.0.16248370",
+    "outBinaries": [
+      "build/libhollywood.so"
+    ],
+    "toolchainOut": "toolchain.json"
+  },
+  "qmod": {
+    "output": "Hollywood.qmod",
+    "template": "mod.template.json",
+    "searchDirs": [
+      "./build",
+      "./extern/libs",
+      "./ffmpeg"
+    ],
+    "includeFiles": [],
+    "id": "hollywood"
+  },
+  "dependencies": {
+    "flamingo": {
+      "versionRange": "^1.3.3"
+    },
+    "paper2_scotland2": {
+      "versionRange": "^4.8.1"
+    },
+    "beatsaber-hook": {
+      "versionRange": "^10.0.0",
+      "qmod": "required"
+    },
+    "bs-cordl": {
+      "versionRange": "^4700.0.0",
+      "qmod": "none"
+    },
+    "custom-types": {
+      "versionRange": "^1.1.0",
+      "qmod": "required"
+    }
+  },
+  "devDependencies": {
+    "metacore": {
+      "versionRange": "^2.0.7",
+      "qmod": "required"
+    },
+    "mod-scripts": {
+      "versionRange": "^1.1.0",
+      "qmod": "none"
+    },
+    "scotland2": {
+      "versionRange": "^0.1.10",
+      "qmod": "none"
+    }
+  },
+  "dependenciesDirectory": "extern",
+  "sharedDirectory": "shared"
+}

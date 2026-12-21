@@ -1,8 +1,8 @@
 #include "main.hpp"
 
 #include "java.hpp"
-#include "beatsaber-hook/shared/api.hpp"
-#include "custom-types/shared/register.hpp"
+#include "beatsaber-hook/api.hpp"
+#include "custom-types/register.hpp"
 
 bool syncTimes = false;
 

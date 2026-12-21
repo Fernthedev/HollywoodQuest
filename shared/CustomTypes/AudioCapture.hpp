@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../limiter.hpp"
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/macros.hpp"
 
 #include <fstream>
 

@@ -3,8 +3,8 @@
 #include "java.hpp"
 #include "main.hpp"
 #include "mux.hpp"
-#include "beatsaber-hook/shared/binary.hpp"
-#include "beatsaber-hook/shared/hooking.hpp"
+#include "beatsaber-hook/binary.hpp"
+#include "beatsaber-hook/hooking.hpp"
 
 #include "UnityEngine/AudioSettings.hpp"
 #include "UnityEngine/Time.hpp"

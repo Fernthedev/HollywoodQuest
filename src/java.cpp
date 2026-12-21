@@ -2,8 +2,8 @@
 
 #include "assets.hpp"
 #include "main.hpp"
-#include "metacore/shared/java.hpp"
-#include "scotland2/shared/modloader.h"
+#include "metacore/java.hpp"
+#include "scotland2/modloader.h"
 
 static jclass mainClass = nullptr;
 static jobject instance = nullptr;
@@ -27,7 +27,7 @@ bool Hollywood::LoadClassAsset() {
         return false;
     MetaCore::Java::JNIFrame frame(env, 8);
 
-    mainClass = MetaCore::Java::LoadClass(env, "com.metalit.hollywood.MainClass", IncludedAssets::classes_dex);
+    mainClass = MetaCore::Java::LoadClass(env, "com.metalit.hollywood.MainClass", Assets::classes_dex);
 
     if (env->RegisterNatives(mainClass, methods, sizeof(methods) / sizeof(methods[0])) != 0)
         logger.error("Failed to register natives");

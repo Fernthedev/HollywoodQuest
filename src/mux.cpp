@@ -7,7 +7,7 @@ extern "C" {
 #include "libswresample/swresample.h"
 }
 
-#include "beatsaber-hook/shared/utils.hpp"
+#include "beatsaber-hook/utils.hpp"
 
 // https://stackoverflow.com/questions/16768794/muxing-from-audio-and-video-files-with-ffmpeg
 // https://github.com/FFmpeg/FFmpeg/blob/master/doc/examples/transcode_aac.c

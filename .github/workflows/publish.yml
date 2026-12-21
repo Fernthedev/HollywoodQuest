@@ -1,47 +1,40 @@
 name: Publish
 
-env:
-  module_id: hollywood
-  published_qmod: Hollywood
-
 on:
   workflow_dispatch:
     inputs:
-      release_ver:
-        description: "Version to release (v will be added to the tag)"
+      release_version:
+        description: "Semver version to release"
         required: true
-      release_msg:
+      release_message:
         description: "Message for release"
         required: true
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         name: Checkout
         with:
           submodules: true
           lfs: true
 
-      - name: Setup QPM
-        uses: Fernthedev/qpm-action@v1
+      - name: Setup QPM2
+        uses: Fernthedev/qpm-action@v2
         with:
-          workflow_token: ${{ secrets.GITHUB_TOKEN }}
           restore: true
           resolve_ndk: true
           cache: true
 
           publish: late
           publish_token: ${{ secrets.QPM_TOKEN }}
-          version: ${{ github.event.inputs.release_ver }}
-          tag: v${{ github.event.inputs.release_ver }}
-
-          qpm_release_bin: true
-          qpm_debug_bin: false
-
-          qpm_qmod: ${{ env.published_qmod }}.qmod
+          version: ${{ inputs.release_version }}
+          tag: v${{ inputs.release_version }}
 
       - name: Cache FFMPEG
         id: cache-ffmpeg
@@ -64,31 +57,20 @@ jobs:
           java-version: '17'
           distribution: 'adopt'
 
-      - name: Build & Create QMOD
+      - name: Build and create QMOD
         run: |
-          cd ${GITHUB_WORKSPACE}
-          qpm qmod zip
+          qpm2 qmod zip
+          cd build/debug
+          for lib in *.so; do mv "$lib" "debug_$lib"; done
 
-      - name: Get Output Names
-        id: names
-        run: |
-          pattern="*.qmod"
-          files=( $pattern )
-          echo QMOD="${files[0]}" >> $GITHUB_OUTPUT
-          cd build
-          pattern="lib${module_id}*.so"
-          files=( $pattern )
-          echo LIB="${files[0]}" >> $GITHUB_OUTPUT
-          cd debug
-          mv ${files[0]} debug_${files[0]}
-
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
+      # QPM2 (action) adds the QMOD, release library and QPKG
+      - name: Create draft release
+        uses: softprops/action-gh-release@v3.0.5
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          name: ${{ github.event.inputs.release_msg }}
-          tag_name: "v${{ github.event.inputs.release_ver }}"
-          files: |
-            build/${{ steps.names.outputs.LIB }}
-            build/debug/debug_${{ steps.names.outputs.LIB }}
-            ${{ steps.names.outputs.QMOD }}
+          name: ${{ inputs.release_message }}
+          tag_name: v${{ inputs.release_version }}
+          target_commitish: ${{ github.sha }}
+          draft: true
+
+          files: build/debug/*
+          fail_on_unmatched_files: true
