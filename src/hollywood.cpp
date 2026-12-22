@@ -51,19 +51,27 @@ MAKE_HOOK(fmod_output_mix, (nullptr), int, char* output, void* p1, uint p2) {
 
 void Hollywood::InstallHook() {
     logger.info("Installing audio mix hook...");
-    uintptr_t libunity = i2c::binary::base_addr("libunity.so");
-    // Seems fairly consistent across unity versions
-    uintptr_t fmod_output_mix_addr = i2c::binary::find_pattern(
-        libunity, "ff 43 03 d1 a8 04 80 52 ed 33 04 6d eb 2b 05 6d e9 23 06 6d fc 6f 07 a9 fa 67 08 a9 f8 5f 09 a9 f6 57 0a a9 f4 4f", 0x2000000
+    bool multiple = false;
+    uintptr_t fmod_output_mix_addr = i2c::binary::libunity_unique_pattern(
+        multiple,
+        "ff 43 02 d1 fa 67 04 a9 ba 04 80 52 fc 6f 03 a9 f8 5f 05 a9 f6 57 06 a9 f4 4f 07 a9 fd 7b 08 a9 fd 03 02 91 a1 1e",
+        "FMOD::Output::mix"
     );
-    logger.info("Found audio mix address: {}", fmod_output_mix_addr);
-    INSTALL_HOOK(logger, fmod_output_mix, (void*) fmod_output_mix_addr);
-    logger.info("Installed audio mix hook!");
+    if (fmod_output_mix_addr) {
+        logger.info("Found audio mix address: {}", fmod_output_mix_addr);
+        INSTALL_HOOK(logger, fmod_output_mix, (void*) fmod_output_mix_addr);
+        logger.info("Installed audio mix hook!");
+    } else
+        logger.warn("Failed to find audio mix address!");
 }
 
 long Hollywood::GetDSPClock() {
-    char* system = *(char**) (gOutput + 0x60);
-    return *(long*) (system + 0xc78);
+    if (gOutput) {
+        char* system = *(char**) (gOutput + 0x60);
+        if (system)
+            return *(long*) (system + 0xc88);
+    }
+    return UnityEngine::AudioSettings::get_dspTime();
 }
 
 void Hollywood::SetSyncTimes(bool value) {
