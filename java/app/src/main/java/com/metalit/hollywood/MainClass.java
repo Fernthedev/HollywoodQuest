@@ -2,7 +2,6 @@ package com.metalit.hollywood;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.lang.reflect.Field;
 
 import com.unity3d.player.UnityPlayer;
 
@@ -34,23 +33,16 @@ public class MainClass {
     public MainClass() {
         log(DBG, "Initializing MainClass");
 
-        // activity = UnityPlayer.currentActivity;
-        // context = getUnityPlayer().getContext();
-    }
+        activity = UnityPlayer.currentActivity;
+        context = UnityPlayer.currentContext;
 
-    private static UnityPlayer getUnityPlayer() {
-        Activity activity = UnityPlayer.currentActivity;
-        Class<?> cls = activity.getClass();
-        try {
-            Field field = cls.getDeclaredField("mUnityPlayer");
-            field.setAccessible(true);
-            return (UnityPlayer) field.get(activity);
-        } catch (Throwable e) {
-            throw new AssertionError(e);
-        }
+        log(DBG, "Initialized fields: " + activity + " " + context);
     }
 
     public void setScreenOn(boolean value) {
+        if (context == null || activity == null)
+            return;
+
         String action = value ? "com.oculus.vrpowermanager.prox_close" : "com.oculus.vrpowermanager.automation_disable";
         context.sendBroadcast(new Intent(action));
 
@@ -69,6 +61,9 @@ public class MainClass {
     }
 
     public void setMute(boolean value) {
+        if (context == null)
+            return;
+
         AudioManager audioManager = context.getSystemService(AudioManager.class);
         int adjust = value ? AudioManager.ADJUST_MUTE : AudioManager.ADJUST_UNMUTE;
         audioManager.adjustStreamVolume(AudioManager.STREAM_MUSIC, adjust, AudioManager.FLAG_REMOVE_SOUND_AND_VIBRATE);

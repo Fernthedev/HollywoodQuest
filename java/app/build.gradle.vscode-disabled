@@ -34,5 +34,5 @@ java {
 }
 
 dependencies {
-    implementation files('lib/unity.jar')
+    compileOnly files('lib/unity.jar')
 }
