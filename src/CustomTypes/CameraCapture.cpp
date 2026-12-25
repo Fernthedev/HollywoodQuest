@@ -218,6 +218,7 @@ bool CameraCapture::StartEncoder(int bitrate, bool hevc) {
     if (err != AMEDIA_OK) {
         logger.error("Failed to create input surface: {} ({})", MediaErrorString(err), (int) err);
         AMediaCodec_delete(encoder);
+        encoder = nullptr;
         return false;
     }
 
@@ -225,6 +226,7 @@ bool CameraCapture::StartEncoder(int bitrate, bool hevc) {
     if (err != AMEDIA_OK) {
         logger.error("Failed to start encoder: {} ({})", MediaErrorString(err), (int) err);
         AMediaCodec_delete(encoder);
+        encoder = nullptr;
         return false;
     }
 
