@@ -207,12 +207,14 @@ bool CameraCapture::StartEncoder(int bitrate, bool hevc) {
 
     int width = texture->width;
     int height = texture->height;
-    int fps = std::round(1 / fpsDelta);
+    int fps = fpsDelta > 0 ? std::round(1 / fpsDelta) : 0;
 
     logger.info("Starting video capture to encoder");
     logger.debug("bitrate {} hevc {}", bitrate, hevc);
 
     encoder = CreateEncoder(width, height, bitrate, fps, hevc ? "video/hevc" : "video/avc");
+    if (!encoder)
+        return false;
 
     media_status_t err = AMediaCodec_createInputSurface(encoder, &window);
     if (err != AMEDIA_OK) {
