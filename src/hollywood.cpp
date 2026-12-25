@@ -9,7 +9,7 @@
 #include "UnityEngine/AudioSettings.hpp"
 #include "UnityEngine/Time.hpp"
 
-static constexpr int TIMEOUT_LOOPS = 200;  // theoretically a bit over a second, given 5ms sleeps
+static constexpr int TIMEOUT_LOOPS = 1000;  // theoretically a bit over a second, given 1ms sleeps
 
 static char* gOutput = nullptr;
 
@@ -43,7 +43,7 @@ MAKE_HOOK(fmod_output_mix, (nullptr), int, char* output, void* p1, uint p2) {
             logger.warn("main thread timed out! allowing audio to continue...");
             break;
         }
-        std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
 
     return fmod_output_mix(output, p1, p2);
