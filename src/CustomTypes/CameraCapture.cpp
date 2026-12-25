@@ -183,12 +183,7 @@ bool CameraCapture::Init(int width, int height, int fps, float fov) {
     camera->fieldOfView = fov;
     camera->pixelRect = {0, 0, (float) width, (float) height};
     camera->rect = {0, 0, 1, 1};
-
-    auto forwardMult = Vector3::op_Multiply(Vector3::get_forward(), -49999.5);
-    auto mat = Matrix4x4::Ortho(-99999, 99999, -99999, 99999, 0.001, 99999);
-    mat = Matrix4x4::op_Multiply(mat, MatrixTranslate(forwardMult));
-    mat = Matrix4x4::op_Multiply(mat, camera->worldToCameraMatrix);
-    camera->cullingMatrix = mat;
+    camera->ResetCullingMatrix();
 
     camera->enabled = false;
 
